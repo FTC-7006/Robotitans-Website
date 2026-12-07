@@ -112,14 +112,14 @@ export function ProfileCard({ profile, priority = false }: { profile: Profile; p
           </div>
         )}
         {!profile.coach && profile.roleLabel ? (
-          <span className="meta absolute bottom-1.5 left-1.5 rounded-full bg-ink px-2 py-0.5 text-[clamp(0.5rem,3.2cqw,0.625rem)] text-on-brand">
+          <span className="t-label absolute bottom-1.5 left-1.5 rounded-full bg-ink px-2 py-0.5 text-[clamp(0.5rem,3.2cqw,0.625rem)] text-on-brand">
             {profile.roleLabel}
           </span>
         ) : null}
       </div>
 
       <div className="absolute left-[20%] right-[20%] top-[66%] flex flex-col">
-        <p className={`meta text-[clamp(0.625rem,4.2cqw,0.8125rem)] font-bold ${labelInk[key]}`}>
+        <p className={`t-label text-[clamp(0.625rem,4.2cqw,0.8125rem)] font-bold ${labelInk[key]}`}>
           {profile.coach ? profile.roleLabel : profile.subteam}
         </p>
         <h3

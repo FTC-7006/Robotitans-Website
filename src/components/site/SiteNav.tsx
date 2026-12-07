@@ -76,7 +76,7 @@ export function SiteNav() {
     <>
       <a
         href="#main"
-        className="meta fixed left-4 top-4 z-[60] -translate-y-24 bg-surface px-4 py-3 text-ink focus:translate-y-0"
+        className="t-label fixed left-4 top-4 z-[60] -translate-y-24 bg-surface px-4 py-3 text-ink focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -98,9 +98,9 @@ export function SiteNav() {
               className="h-9 w-9 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110"
             />
             <span className="font-display text-[1.375rem] tracking-[-0.02em]">RoboTitans</span>
-            <span className={`meta text-highlight/80 ${compact && activeLabel ? "hidden lg:inline" : ""}`}>FTC 7006</span>
+            <span className={`t-label text-highlight/80 ${compact && activeLabel ? "hidden lg:inline" : ""}`}>FTC 7006</span>
             {compact && activeLabel ? (
-              <span className="meta rounded-full border border-highlight/30 px-2.5 py-1 text-highlight lg:hidden" aria-hidden="true">
+              <span className="t-label rounded-full border border-highlight/30 px-2.5 py-1 text-highlight lg:hidden" aria-hidden="true">
                 {activeLabel}
               </span>
             ) : null}
@@ -112,7 +112,7 @@ export function SiteNav() {
                 <a
                   href={l.href}
                   aria-current={active === l.id ? "true" : undefined}
-                  className="meta relative block px-3 py-2 text-on-brand/80 transition-colors hover:text-on-brand aria-[current]:text-on-brand"
+                  className="t-label relative block px-3 py-2 text-on-brand/80 transition-colors hover:text-on-brand aria-[current]:text-on-brand"
                 >
                   {l.label}
                   <span
@@ -177,7 +177,7 @@ export function SiteNav() {
       >
         <div className="shell flex h-full flex-col pb-10">
           <div className="flex h-[4.5rem] items-center justify-between">
-            <span className="font-display text-xl font-bold">RoboTitans</span>
+            <span className="font-display text-[1.375rem] tracking-[-0.02em]">RoboTitans</span>
             <button
               type="button"
               onClick={closeMenu}
@@ -193,7 +193,7 @@ export function SiteNav() {
               <li key={l.id} className="border-b border-highlight/15">
                 <a
                   href={l.href}
-                  className="flex items-center justify-between py-5 font-display text-4xl font-bold tracking-[-0.02em]"
+                  className="t-section flex items-center justify-between py-5"
                 >
                   {l.label}
                   <Icon name="arrow-right" size={24} className="text-accent" />

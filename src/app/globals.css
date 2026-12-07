@@ -14,7 +14,7 @@
   --color-signal-blue: #155f9a; /* Deep Signal Blue: interactive          */
   --color-mist: #dcecf8; /* Blueprint Mist: secondary accent       */
   --color-steel: #b8c4cd; /* Brushed Steel: borders and details     */
-  --color-coral: #f0623a; /* Signal Coral: the one contrasting accent. Marks and
+  --color-coral: #ff704f; /* Signal Coral: the one contrasting accent. Marks and
                              small shapes only (3:1 on aluminum), never body text. */
 
   /* ---- Semantic roles: components use these, not the raw names ---- */
@@ -132,57 +132,78 @@
 }
 
 @layer components {
-  /* ---------- Type roles ---------- */
+  /* ---------- Type roles ----------
+     Fraunces (upright, never italic): names and headings only.
+     Bricolage Grotesque: everything people read or click.
+     Syne: numerals only (team number, season years, counters).
+     Sizes live here; components pick a role instead of a size. */
 
-  /* Section heading: Fraunces at editorial scale; size, not weight, carries it. */
-  .h-section {
+  /* Display: reserved for proper names: the team in the hero, the robot. */
+  .t-display {
     font-family: var(--font-display);
-    font-weight: 380;
-    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
-    line-height: 0.98;
+    font-weight: 300;
+    font-size: clamp(3.5rem, 7.2vw, 6.75rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+  }
+
+  /* Section: every section heading, one size site-wide. */
+  .t-section {
+    font-family: var(--font-display);
+    font-weight: 360;
+    font-size: clamp(2.25rem, 4.4vw, 4rem);
+    line-height: 1;
     letter-spacing: -0.025em;
     font-variation-settings: "SOFT" 30, "WONK" 0;
   }
 
-  /* Oversized display line for a section's signature moment. */
-  .h-display {
+  /* Sub: titles inside a section (subsections, award and robot names, story titles). */
+  .t-sub {
     font-family: var(--font-display);
-    font-weight: 340;
-    font-size: clamp(3.5rem, 11vw, 10rem);
-    line-height: 0.86;
-    letter-spacing: -0.035em;
-    font-variation-settings: "SOFT" 50, "WONK" 1;
+    font-weight: 420;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.012em;
   }
 
-  /* Sub-heading inside a section. */
-  .h-sub {
+  /* Statement: the one paragraph meant to be read as a voice (the mission). */
+  .t-statement {
     font-family: var(--font-display);
-    font-weight: 450;
-    font-size: clamp(1.5rem, 2.1vw, 2rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-weight: 350;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    line-height: 1.38;
+    letter-spacing: -0.01em;
   }
 
-  /* Italic emphasis inside a Fraunces heading. */
-  .em {
-    font-style: italic;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
+  /* Lead: the first sentence of a section, under its heading. */
+  .t-lead {
+    font-size: 1.1875rem;
+    line-height: 1.55;
   }
 
-  /* Label: Syne caps, for short identifiers, dates and categories. */
-  .meta {
-    font-family: var(--font-accent);
+  /* Label: metadata, dates, categories, navigation. Sentence case, never tracked caps. */
+  .t-label {
+    font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    letter-spacing: 0;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Numerals: Syne, for numbers that identify the team (7006, seasons, counters). */
+  .t-num {
+    font-family: var(--font-accent);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   /* Caption: small functional text for photos and footnotes. */
   .caption {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.45;
   }
 

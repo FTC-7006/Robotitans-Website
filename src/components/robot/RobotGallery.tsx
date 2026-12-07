@@ -29,7 +29,6 @@ export function RobotGallery({ name, photo, iterations }: { name: string; photo:
     <>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <figure className="relative self-start lg:col-span-6">
-          <span aria-hidden="true" className="absolute -left-3 -top-3 hidden aspect-[3/4] w-full rounded-[1.75rem] border border-highlight/20 lg:block" />
           <button
             type="button"
             onClick={() => show(0)}
@@ -46,17 +45,11 @@ export function RobotGallery({ name, photo, iterations }: { name: string; photo:
               <Icon name="expand" />
             </span>
           </button>
-          <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="meta text-highlight">Competition build</span>
-            <span className="text-on-brand-muted">{photo.caption}</span>
-          </figcaption>
+          <figcaption className="caption mt-3 text-on-brand-muted">{photo.caption}</figcaption>
         </figure>
 
         <div className="lg:col-span-6 lg:pt-24">
-          <h3>
-            <span className="h-sub block">How {name}</span>
-            <span className="h-sub em block text-highlight">came together</span>
-          </h3>
+          <h3 className="t-sub">How {name} came together</h3>
           <p className="mt-3 max-w-[30rem] leading-relaxed text-on-brand-muted">
             Each build, photographed as it stood, in the order it happened.
           </p>
@@ -80,8 +73,7 @@ export function RobotGallery({ name, photo, iterations }: { name: string; photo:
                     />
                   </button>
                   <figcaption className="pb-1">
-                    <span className="meta block text-highlight">Build {String(i + 1).padStart(2, "0")}</span>
-                    <span className="mt-1 block font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-tight">{f.caption}</span>
+                    <span className="t-sub block">{f.caption}</span>
                   </figcaption>
                 </figure>
               </li>
@@ -108,7 +100,7 @@ export function RobotGallery({ name, photo, iterations }: { name: string; photo:
           <div className="flex items-center justify-between gap-4">
             <p className="text-[0.9375rem]" aria-live="polite">
               {all[open].caption}
-              <span className="meta ml-3 text-steel">
+              <span className="t-label ml-3 text-steel">
                 {open + 1} / {all.length}
               </span>
             </p>

@@ -38,10 +38,10 @@ export function ContactSection() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-highlight text-ink">
       <div className="shell relative grid gap-14 py-24 md:py-32 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <h2 id="contact-title" className="h-display">
-            Write <span className="em">to</span> Us
+          <h2 id="contact-title" className="t-section">
+            Write to Us
           </h2>
-          <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-muted">
+          <p className="mt-6 max-w-[30rem] t-lead text-ink-muted">
             Sponsorship, mentoring, outreach, or joining the team: we read every message.
           </p>
         </div>
@@ -52,12 +52,12 @@ export function ContactSection() {
             {email ? (
               <a
                 href={mailtoUrl(email, subject)}
-                className="mt-2 inline-block break-all font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-tight tracking-[-0.02em] underline decoration-ink/20 decoration-1 underline-offset-[0.18em] transition-colors hover:text-interactive hover:decoration-interactive"
+                className="t-sub mt-2 inline-block break-all underline decoration-ink/20 decoration-1 underline-offset-[0.18em] transition-colors hover:text-interactive hover:decoration-interactive"
               >
                 {email}
               </a>
             ) : (
-              <p className="mt-2 flex flex-wrap items-center gap-3 font-display text-[clamp(1.5rem,3vw,2.25rem)] tracking-[-0.02em] text-ink-muted">
+              <p className="t-sub mt-2 text-ink-muted">
                 Our team email will be listed here soon.
               </p>
             )}

@@ -202,10 +202,8 @@ export function OutreachGallery({ events }: { events: GalleryEvent[] }) {
                   />
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-4 pt-16 text-left text-on-brand md:p-5 md:pt-20">
                     <span>
-                      <span className="meta block text-highlight">{s.event.dateLabel}</span>
-                      <span className="mt-1 block font-display text-[clamp(1.125rem,2vw,1.75rem)] leading-tight">
-                        {s.event.shortName}
-                      </span>
+                      <span className="t-sub block">{s.event.shortName}</span>
+                      <span className="caption mt-0.5 block text-on-brand/85">{s.event.dateLabel}</span>
                     </span>
                     <span className="outreach-cta hidden shrink-0 sm:inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold text-ink">
                       Read the story <Icon name="arrow-right" size={14} />
@@ -230,7 +228,7 @@ export function OutreachGallery({ events }: { events: GalleryEvent[] }) {
             </button>
             <div className="min-w-0 flex-1 text-center">
               <p className="truncate text-[0.9375rem] font-semibold" aria-live="polite" aria-atomic="true">
-                <span className="meta mr-2 text-ink-muted">
+                <span className="t-label mr-2 text-ink-muted">
                   {String(active + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
                 </span>
                 {current?.event.shortName}
@@ -322,7 +320,7 @@ function EventPanel({
       <div {...grip} className="sticky top-0 z-10 touch-none bg-surface-raised/95 px-6 pb-4 pt-2 backdrop-blur-sm md:touch-auto md:px-8 md:pt-4">
         <span aria-hidden="true" className="mx-auto mb-2 block h-1.5 w-12 rounded-full bg-ink/20 md:hidden" />
         <div className="flex items-center justify-between gap-4">
-        <p className="meta text-ink-muted">{event.dateLabel}</p>
+        <p className="t-label text-ink-muted">{event.dateLabel}</p>
         <button
           type="button"
           autoFocus
@@ -335,13 +333,13 @@ function EventPanel({
       </div>
 
       <div className="px-6 pb-10 md:px-8">
-        <h3 id="outreach-panel-title" className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.02] tracking-[-0.02em]">
+        <h3 id="outreach-panel-title" className="t-sub text-[1.875rem]">
           {event.name}
         </h3>
         <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[0.9375rem]">
-          <dt className="meta pt-0.5 text-ink-muted">Where</dt>
+          <dt className="t-label pt-0.5 text-ink-muted">Where</dt>
           <dd>{event.location}</dd>
-          <dt className="meta pt-0.5 text-ink-muted">For</dt>
+          <dt className="t-label pt-0.5 text-ink-muted">For</dt>
           <dd>{event.audience}</dd>
         </dl>
 
@@ -366,9 +364,9 @@ function EventPanel({
           </ul>
         ) : null}
 
-        <div className="mt-8 space-y-4 text-[1.0625rem] leading-relaxed">
+        <div className="mt-8 space-y-4 leading-relaxed">
           {event.description.map((para, i) => (
-            <p key={i} className={i === 0 ? "font-display text-[1.3125rem] leading-[1.45]" : undefined}>
+            <p key={i} className={i === 0 ? "t-lead" : undefined}>
               {para}
             </p>
           ))}
@@ -400,20 +398,20 @@ function EventPanel({
         <nav aria-label="Other outreach events" className="mt-12 grid grid-cols-2 gap-4 border-t border-ink/15 pt-6">
           {prev ? (
             <button type="button" onClick={() => onEvent(-1)} className="group text-left">
-              <span className="meta flex items-center gap-1.5 text-ink-muted">
+              <span className="t-label flex items-center gap-1.5 text-ink-muted">
                 <Icon name="arrow-left" size={14} /> Previous
               </span>
-              <span className="mt-1 block font-display text-lg leading-tight group-hover:text-interactive">{prev.shortName}</span>
+              <span className="mt-1 block font-semibold leading-tight group-hover:text-interactive">{prev.shortName}</span>
             </button>
           ) : (
             <span />
           )}
           {next ? (
             <button type="button" onClick={() => onEvent(1)} className="group text-right">
-              <span className="meta flex items-center justify-end gap-1.5 text-ink-muted">
+              <span className="t-label flex items-center justify-end gap-1.5 text-ink-muted">
                 Next <Icon name="arrow-right" size={14} />
               </span>
-              <span className="mt-1 block font-display text-lg leading-tight group-hover:text-interactive">{next.shortName}</span>
+              <span className="mt-1 block font-semibold leading-tight group-hover:text-interactive">{next.shortName}</span>
             </button>
           ) : null}
         </nav>

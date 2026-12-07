@@ -31,7 +31,7 @@ function MatchScores({ season, stats }: { season: ArchiveSeason; stats: SeasonSt
   ];
   return (
     <div>
-      <h4 className="h-sub text-xl">Match scores</h4>
+      <h4 className="t-sub text-xl">Match scores</h4>
       <p className="caption mt-1 text-ink-muted">Season-best single match, without penalty points. Each phase is its own best.</p>
       <dl className="mt-4 grid grid-cols-2 gap-px bg-ink/12 sm:grid-cols-4">
         {rows.map((r) => {
@@ -40,7 +40,7 @@ function MatchScores({ season, stats }: { season: ArchiveSeason; stats: SeasonSt
           return (
             <div key={r.key} className="bg-surface p-4">
               <dt className="caption text-ink-muted">{r.label}</dt>
-              <dd className="mt-1 font-display text-3xl font-medium tabular-nums tracking-[-0.02em]">
+              <dd className="t-num mt-1 text-3xl">
                 {live !== null ? (
                   fmtInt.format(live)
                 ) : manual ? (
@@ -70,7 +70,7 @@ function OprStats({ stats }: { stats: SeasonStats | null }) {
   const count = stats?.opr.total?.count;
   return (
     <div>
-      <h4 className="h-sub text-xl">Performance (OPR)</h4>
+      <h4 className="t-sub text-xl">Performance (OPR)</h4>
       <p className="caption mt-1 text-ink-muted">
         Offensive Power Rating estimates the points a team adds to its alliance per match. Ranks are worldwide
         {count ? `, among ${fmtInt.format(count)} teams` : ""}.
@@ -92,7 +92,7 @@ function OprStats({ stats }: { stats: SeasonStats | null }) {
             return (
               <tr key={r.key} className="border-b border-ink/10">
                 <th scope="row" className="py-3 pr-4 font-normal">{r.label}</th>
-                <td className="py-3 pr-4 text-right font-display text-lg font-medium tabular-nums">
+                <td className="t-num py-3 pr-4 text-right text-lg">
                   {v ? v.value.toFixed(1) : <Unavailable label="—" />}
                 </td>
                 <td className="py-3 pr-4 text-right tabular-nums">{v?.rank ? fmtInt.format(v.rank) : <Unavailable label="—" />}</td>
@@ -109,7 +109,7 @@ function OprStats({ stats }: { stats: SeasonStats | null }) {
 function EventRanks({ stats }: { stats: SeasonStats | null }) {
   return (
     <div>
-      <h4 className="h-sub text-xl">Event rankings</h4>
+      <h4 className="t-sub text-xl">Event rankings</h4>
       <p className="caption mt-1 text-ink-muted">Qualification ranking and match record at each event.</p>
       {stats && stats.events.length ? (
         <table className="mt-4 w-full border-collapse text-left">
@@ -157,10 +157,10 @@ function LedgerRow({ season, result, open }: { season: ArchiveSeason; result: Se
       <details className="ledger group" open={open}>
         <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-8 md:grid-cols-[12.5rem_minmax(0,1fr)_minmax(0,1.2fr)_auto] [&::-webkit-details-marker]:hidden">
           <span>
-            <span className="block whitespace-nowrap font-[family-name:var(--font-accent)] text-[1.75rem] font-extrabold leading-none tracking-[-0.04em]">
+            <span className="t-num block text-2xl leading-none">
               {season.label}
             </span>
-            {season.robotName ? <span className="meta mt-1.5 block text-ink-muted">{season.game}</span> : null}
+            {season.robotName ? <span className="t-label mt-1.5 block text-ink-muted">{season.game}</span> : null}
           </span>
           <span className="col-start-1 row-start-2 flex min-w-0 items-center gap-4 md:col-start-auto md:row-start-auto">
             {season.photo.src ? (
@@ -168,8 +168,8 @@ function LedgerRow({ season, result, open }: { season: ArchiveSeason; result: Se
                 <SitePhoto photo={season.photo} sizes="64px" tone="light" />
               </span>
             ) : null}
-            <h3 className="truncate text-[2rem] tracking-[-0.02em] transition-[translate] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1 md:text-[2.75rem]">
-              {season.robotName ?? <span className="em">{season.game}</span>}
+            <h3 className="t-sub truncate transition-[translate] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1">
+              {season.robotName ?? season.game}
             </h3>
           </span>
           <span className="col-span-2 row-start-3 md:col-span-1 md:row-start-auto">
@@ -225,7 +225,7 @@ function LedgerRow({ season, result, open }: { season: ArchiveSeason; result: Se
             <EventRanks stats={stats} />
             {season.resources.length ? (
               <div>
-                <h4 className="h-sub text-xl">CAD resources</h4>
+                <h4 className="t-sub text-xl">CAD resources</h4>
                 <div className="mt-4">
                   <DrawingRegister resources={season.resources} tone="light" />
                 </div>
@@ -247,12 +247,11 @@ export async function SeasonArchive() {
     <section id="seasons" aria-labelledby="seasons-title" className="relative bg-surface py-24 md:py-32">
       <div className="shell">
         <header className="relative mb-14 grid gap-6 md:grid-cols-12 md:items-end">
-          <p className="order-2 max-w-[24rem] text-lg leading-relaxed text-ink-muted md:order-1 md:col-span-4 md:pb-3">
+          <p className="order-2 max-w-[24rem] t-lead text-ink-muted md:order-1 md:col-span-4 md:pb-3">
             Match scores, OPR and event rankings for each robot, pulled from FTCScout.
           </p>
-          <h2 id="seasons-title" className="order-1 md:order-2 md:col-span-8 md:text-right">
-            <span className="h-section block">The season</span>
-            <span className="h-section em block">archive</span>
+          <h2 id="seasons-title" className="t-section order-1 md:order-2 md:col-span-8 md:text-right">
+            Season archive
           </h2>
           <Charm name="checkered-flag" width={78} rotate={-12} motion="wobble" className="-top-10 left-[38%] hidden md:block" />
         </header>

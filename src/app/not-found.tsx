@@ -9,13 +9,9 @@ export default function NotFound() {
   return (
     <main id="main" className="relative flex min-h-svh items-center overflow-hidden bg-brand text-on-brand">
       <div className="shell relative py-24">
-        <p className="meta text-highlight">Error 404</p>
-        <h1 className="mt-4">
-          <span className="h-display block">This part</span>
-          <span className="h-display em block pl-[0.6em] text-highlight">isn&rsquo;t on the robot.</span>
-        </h1>
-        <p className="mt-8 max-w-[30rem] text-lg leading-relaxed text-on-brand-muted">
-          The page you were looking for doesn&rsquo;t exist, or it moved. Everything about the RoboTitans is on the
+        <h1 className="t-section max-w-[18ch]">This part isn&rsquo;t on the robot.</h1>
+        <p className="mt-8 max-w-[30rem] t-lead text-on-brand-muted">
+          Error 404: the page you were looking for doesn&rsquo;t exist, or it moved. Everything about the RoboTitans is on the
           homepage.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

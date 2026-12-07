@@ -16,12 +16,11 @@ export function OutreachSection() {
 
       <div className="shell relative grid gap-8 md:grid-cols-12 md:items-end">
         <CameraCharm className="-top-16 right-5 w-16 md:-top-12 md:left-[44%] md:right-auto md:w-[92px]" />
-        <h2 id="outreach-title" className="relative md:col-span-7">
-          <span className="h-display block">Out in the</span>
-          <span className="h-display em block pl-[0.8em]">community</span>
+        <h2 id="outreach-title" className="t-section md:col-span-7">
+          Out in the community
         </h2>
         <div className="md:col-span-5 md:pb-3">
-          <p className="max-w-[26rem] text-lg leading-relaxed text-ink-muted">{outreachLead}</p>
+          <p className="max-w-[26rem] t-lead text-ink-muted">{outreachLead}</p>
           {contact.instagram ? (
             <a
               href={contact.instagram}

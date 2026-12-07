@@ -17,10 +17,10 @@ export function TeamSection() {
       <div className="shell relative">
         <header className="relative grid gap-6 md:grid-cols-12 md:items-end">
           <Charm name="wrench" width={72} rotate={-24} motion="bounce" drift="up" className="left-[57%] top-2 hidden lg:block" />
-          <h2 id="team-title" className="h-display md:col-span-8">
-            Meet the <span className="em">team</span>
+          <h2 id="team-title" className="t-section md:col-span-8">
+            Meet the team
           </h2>
-          <p className="max-w-[28rem] text-lg leading-relaxed text-ink-muted md:col-span-4 md:pb-3">
+          <p className="max-w-[28rem] t-lead text-ink-muted md:col-span-4 md:pb-3">
             {cap(say(students.length))} students who build, program and run the RoboTitans
             {coaches.length ? `, and the ${say(coaches.length)} coaches who keep us on course.` : "."}
           </p>
@@ -33,7 +33,7 @@ export function TeamSection() {
         {coaches.length ? (
           <div className="mt-28 grid gap-10 border-t border-ink/15 pt-12 md:mt-36 md:grid-cols-12">
             <div className="md:col-span-4">
-              <h3 className="h-section">Our coaches</h3>
+              <h3 className="t-section">Our coaches</h3>
               <Charm name="clipboard-checklist" width={76} rotate={-8} motion="wobble" className="relative mt-8 hidden md:block" />
             </div>
             <ul className="grid w-full grid-cols-2 gap-3 sm:gap-5 md:col-span-8 md:max-w-[38rem] md:justify-self-end">

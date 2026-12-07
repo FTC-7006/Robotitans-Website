@@ -35,7 +35,7 @@ export function TeamBrowser({ profiles, cards }: { profiles: Profile[]; cards: R
           >
             <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${f.dot} ring-2 ring-surface-raised`} />
             {f.label}
-            <span className="meta opacity-70">{count(f.id)}</span>
+            <span className="t-label opacity-70">{count(f.id)}</span>
           </button>
         ))}
       </div>

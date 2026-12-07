@@ -13,11 +13,10 @@ export const contentType = "image/png";
 
 const root = process.cwd();
 const fonts = join(root, "public/assets/brand/fonts");
-const [photo, logo, fraunces, frauncesItalic, syne] = await Promise.all([
+const [photo, logo, fraunces, syne] = await Promise.all([
   readFile(join(root, "src/assets/og/team-photo.jpg"), "base64"),
   readFile(join(root, "public/assets/brand/logo/robotitans-primary-logo.png"), "base64"),
   readFile(join(fonts, "Fraunces/static/Fraunces_72pt-Light.ttf")),
-  readFile(join(fonts, "Fraunces/static/Fraunces_72pt-Italic.ttf")),
   readFile(join(fonts, "Syne/static/Syne-ExtraBold.ttf")),
 ]);
 
@@ -34,10 +33,9 @@ export default function OpenGraphImage() {
               <span style={{ marginTop: 6 }}>Team 7006</span>
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", lineHeight: 0.86 }}>
-            <span style={{ fontFamily: "Fraunces Italic", fontSize: 54, color: "#DCECF8" }}>The</span>
-            <span style={{ fontFamily: "Fraunces", fontSize: 132, letterSpacing: -5 }}>Robo</span>
-            <span style={{ fontFamily: "Fraunces", fontSize: 132, letterSpacing: -5, paddingLeft: 56 }}>Titans</span>
+          <div style={{ display: "flex", flexDirection: "column", lineHeight: 0.95 }}>
+            <span style={{ fontFamily: "Fraunces", fontSize: 92, letterSpacing: -3 }}>The</span>
+            <span style={{ fontFamily: "Fraunces", fontSize: 92, letterSpacing: -3 }}>RoboTitans</span>
           </div>
           <span style={{ fontFamily: "Syne", fontSize: 18, letterSpacing: 1.5, color: "#B8C4CD" }}>
             CHICAGO MATH &amp; SCIENCE ACADEMY
@@ -59,7 +57,6 @@ export default function OpenGraphImage() {
       ...size,
       fonts: [
         { name: "Fraunces", data: fraunces, weight: 300, style: "normal" },
-        { name: "Fraunces Italic", data: frauncesItalic, weight: 400, style: "italic" },
         { name: "Syne", data: syne, weight: 800, style: "normal" },
       ],
     },
