@@ -1,0 +1,143 @@
+{
+  "site": {
+    "teamNumber": 7006,
+    "teamName": "RoboTitans",
+    "school": "Chicago Math & Science Academy"
+  },
+  "hero": {
+    "photo": {
+      "src": "/assets/team/group-photos/group-photo-full-homepage.JPG",
+      "alt": "The RoboTitans, FTC Team 7006, together in team hoodies",
+      "width": 5712,
+      "height": 4284,
+      "placeholderLabel": "Team photograph · landscape · 2400 px+"
+    },
+    "mobilePhoto": null,
+    "focalPoint": "50% 58%",
+    "mobileFocalPoint": null,
+    "foreground": null
+  },
+  "contact": {
+    "email": "robotitans@cmsatitans.net",
+    "subject": "RoboTitans Website Inquiry",
+    "instagram": "https://www.instagram.com/robotitans7006/",
+    "github": "https://github.com/FTC-7006"
+  },
+  "partner": {
+    "mission": "RoboTitans is a student team at Chicago Math & Science Academy. We learn engineering by doing it: each season we design, build and program a competition robot, test it, and rebuild what doesn't work. We share what we learn with each other, and with students and families across our community.",
+    "missionDraft": true,
+    "goals": [
+      {
+        "title": "Robot Development",
+        "body": "What the team will design, build or improve on the competition robot this season.",
+        "draft": true
+      },
+      {
+        "title": "Team Development",
+        "body": "How the team will grow: new skills, new members, and how knowledge passes between seasons.",
+        "draft": true
+      },
+      {
+        "title": "Community Outreach",
+        "body": "How the team will share robotics and STEM with schools and families around us.",
+        "draft": true
+      }
+    ],
+    "allocation": [
+      {
+        "category": "Parts & materials",
+        "detail": "Motors, servos, structure, electronics, stock",
+        "share": null,
+        "amount": null
+      },
+      {
+        "category": "Competition registration",
+        "detail": "FIRST season and event fees",
+        "share": null,
+        "amount": null
+      },
+      {
+        "category": "Travel",
+        "detail": "Getting the team to qualifiers and championships",
+        "share": null,
+        "amount": null
+      },
+      {
+        "category": "Tools & manufacturing",
+        "detail": "Printers, filament, machining, hand tools",
+        "share": null,
+        "amount": null
+      },
+      {
+        "category": "Outreach",
+        "detail": "Demo materials and community event costs",
+        "share": null,
+        "amount": null
+      }
+    ],
+    "lanes": [
+      {
+        "kind": "Financial",
+        "provides": "A financial contribution at any level.",
+        "enables": "Parts, registration and travel for a competition season.",
+        "recognition": "Recognition on the site and team materials; details to be confirmed.",
+        "draft": true
+      },
+      {
+        "kind": "In-kind",
+        "provides": "Materials, machining time, tools, software licenses or services.",
+        "enables": "Better-built robots and access to real manufacturing processes.",
+        "recognition": "Recognition for in-kind support; details to be confirmed.",
+        "draft": true
+      },
+      {
+        "kind": "Mentorship",
+        "provides": "Engineers, programmers and professionals sharing time and expertise.",
+        "enables": "Students learning industry practice in design, code and project management.",
+        "recognition": "Mentor recognition on the site, with your permission.",
+        "draft": true
+      }
+    ],
+    "sponsors": [
+      {
+        "id": "first",
+        "name": "FIRST",
+        "logo": "/assets/sponsors/logos/FIRST-logo-sponsor-trimmed.png",
+        "href": null
+      },
+      {
+        "id": "bank-of-america",
+        "name": "Bank of America",
+        "logo": "/assets/sponsors/logos/bank-of-america-logo.png",
+        "href": null
+      },
+      {
+        "id": "s-and-c-electric",
+        "name": "S&C Electric Company",
+        "logo": "/assets/sponsors/logos/s&c-electric-sponsor.png",
+        "href": null
+      }
+    ],
+    "thankYou": "Thank you for backing our season. Your support puts parts on the robot and students at the competition.",
+    "thankYouDraft": true,
+    "tiers": [
+      {
+        "id": "tier-1",
+        "name": "Tier 1",
+        "amount": null
+      },
+      {
+        "id": "tier-2",
+        "name": "Tier 2",
+        "amount": null
+      },
+      {
+        "id": "tier-3",
+        "name": "Tier 3",
+        "amount": null
+      }
+    ],
+    "tiersFrom": 99,
+    "packetHref": null
+  }
+}

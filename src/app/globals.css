@@ -1,0 +1,717 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   RoboTitans · Aerospace Silver, editorial
+   ------------------------------------------------------------------ */
+
+@theme {
+  /* ---- Aerospace Silver: the locked RoboTitans palette ---- */
+  --color-aluminum: #f1f4f6; /* Aerospace Aluminum: primary surface   */
+  --color-silver: #dce3e8; /* Cool Silver: supporting surface        */
+  --color-navy: #172d45; /* Aerospace Navy: primary brand          */
+  --color-ink: #101b27; /* Engineering Ink: main text            */
+  --color-electric: #2388d9; /* Electric Blue: accent                  */
+  --color-signal-blue: #155f9a; /* Deep Signal Blue: interactive          */
+  --color-mist: #dcecf8; /* Blueprint Mist: secondary accent       */
+  --color-steel: #b8c4cd; /* Brushed Steel: borders and details     */
+  --color-coral: #f0623a; /* Signal Coral: the one contrasting accent. Marks and
+                             small shapes only (3:1 on aluminum), never body text. */
+
+  /* ---- Semantic roles: components use these, not the raw names ---- */
+  --color-surface: var(--color-aluminum);
+  --color-surface-alt: var(--color-silver);
+  --color-surface-raised: color-mix(in oklab, var(--color-aluminum) 55%, white);
+  --color-brand: var(--color-navy);
+  --color-brand-deep: color-mix(in oklab, var(--color-navy) 70%, var(--color-ink));
+  --color-accent: var(--color-electric);
+  --color-spark: var(--color-coral);
+  --color-interactive: var(--color-signal-blue);
+  --color-highlight: var(--color-mist);
+  --color-line: var(--color-steel);
+  --color-on-brand: var(--color-aluminum);
+
+  /* Derived text tones (mixed from the palette, never a new hue) */
+  --color-ink-muted: color-mix(in oklab, var(--color-ink) 72%, var(--color-aluminum));
+  --color-on-brand-muted: color-mix(in oklab, var(--color-aluminum) 76%, var(--color-navy));
+
+  /* Placeholder grounds for photos not yet supplied */
+  --color-photo-dark: color-mix(in oklab, var(--color-navy) 55%, var(--color-ink));
+  --color-photo-light: var(--color-silver);
+
+
+  /* ---- Subteam supporting colours: only on subteam cards, charms and small details ---- */
+  --color-programming: #e9e3f8; /* pastel lavender */
+  --color-programming-ink: #4e3d86;
+  --color-building: #dcecf8; /* blueprint blue (= Blueprint Mist) */
+  --color-building-ink: #155f9a;
+  --color-management: #fbf1cf; /* butter cream */
+  --color-management-ink: #6f520c;
+
+  /* ---- Type: Fraunces (editorial display), Bricolage Grotesque (function), Syne (accents) ---- */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --nav-h: 4.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-steel) var(--color-surface);
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-interactive);
+    outline-offset: 3px;
+  }
+
+  /* Deep Signal Blue is under 3:1 on navy/ink fields; use Blueprint Mist there. */
+  .bg-brand :focus-visible,
+  .bg-ink :focus-visible,
+  dialog :focus-visible {
+    outline-color: var(--color-highlight);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+    text-wrap: balance;
+  }
+
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Type roles ---------- */
+
+  /* Section heading: Fraunces at editorial scale; size, not weight, carries it. */
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 380;
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-variation-settings: "SOFT" 30, "WONK" 0;
+  }
+
+  /* Oversized display line for a section's signature moment. */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 340;
+    font-size: clamp(3.5rem, 11vw, 10rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+
+  /* Sub-heading inside a section. */
+  .h-sub {
+    font-family: var(--font-display);
+    font-weight: 450;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  /* Italic emphasis inside a Fraunces heading. */
+  .em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  /* Label: Syne caps, for short identifiers, dates and categories. */
+  .meta {
+    font-family: var(--font-accent);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Caption: small functional text for photos and footnotes. */
+  .caption {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* Dimension line: hairline with tick ends. Used once per major break. */
+  .dim-line {
+    position: relative;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+  .dim-line::before,
+  .dim-line::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 1px;
+    height: 9px;
+    background: currentColor;
+  }
+  .dim-line::before {
+    left: 0;
+  }
+  .dim-line::after {
+    right: 0;
+  }
+
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    transition:
+      background-color 200ms var(--ease-out-expo),
+      color 200ms var(--ease-out-expo),
+      border-color 200ms var(--ease-out-expo);
+  }
+  .btn svg {
+    transition: transform 300ms var(--ease-out-expo);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-down:hover svg {
+    transform: translateY(3px);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-settle {
+  animation: hero-settle 1800ms var(--ease-out-expo) both;
+}
+
+/* Expandable ledger rows: animate height where supported. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.ledger::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 450ms var(--ease-out-expo),
+      content-visibility 450ms allow-discrete;
+  }
+  details.ledger[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Charms: sticker decorations. Each has its own hover move; at rest they
+   sit still. A slow scroll drift is added only where motion is welcome.
+   ------------------------------------------------------------------ */
+@layer components {
+  .charm {
+    width: var(--charm-w, 88px);
+    position: absolute;
+    z-index: 1;
+    display: block;
+    rotate: var(--charm-rot, 0deg);
+    filter: drop-shadow(0 6px 10px rgb(16 27 39 / 0.16));
+    transition:
+      transform 500ms var(--ease-spring),
+      rotate 500ms var(--ease-spring),
+      filter 400ms var(--ease-out-expo);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .charm img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .charm:hover {
+    filter: drop-shadow(0 12px 16px rgb(16 27 39 / 0.2));
+  }
+  .charm-tilt:hover {
+    rotate: calc(var(--charm-rot, 0deg) - 12deg);
+    transform: scale(1.06);
+  }
+  .charm-lift:hover {
+    transform: translateY(-10px) scale(1.04);
+  }
+  .charm-spin:hover {
+    rotate: calc(var(--charm-rot, 0deg) + 50deg);
+  }
+  .charm-pop:hover {
+    transform: scale(1.14);
+    rotate: calc(var(--charm-rot, 0deg) + 6deg);
+  }
+  .charm-wobble:hover {
+    animation: charm-wobble 700ms var(--ease-out-expo);
+  }
+}
+.charm-bounce:hover {
+  animation: charm-bounce 600ms var(--ease-out-expo);
+}
+@keyframes charm-bounce {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-12px); }
+  65% { transform: translateY(0); }
+  82% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+@keyframes charm-wobble {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-9deg) scale(1.05); }
+  55% { transform: rotate(6deg) scale(1.05); }
+  80% { transform: rotate(-2deg) scale(1.03); }
+  100% { transform: rotate(0) scale(1.03); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .charm-drift {
+      animation: charm-drift linear both;
+      animation-timeline: view();
+    }
+    .charm-drift-reverse {
+      animation: charm-drift-reverse linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes charm-drift {
+  from { translate: 0 28px; }
+  to { translate: 0 -28px; }
+}
+@keyframes charm-drift-reverse {
+  from { translate: 0 -20px; }
+  to { translate: 0 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charm:hover {
+    transform: none;
+    rotate: var(--charm-rot, 0deg);
+    animation: none;
+  }
+}
+
+/* Cards arriving after a filter change. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.card-in {
+  animation: card-in 520ms var(--ease-out-expo) both;
+}
+
+/* ------------------------------------------------------------------
+   Outreach gallery: emphasis follows the centred photo (--p: 0 centred,
+   1 a full slot away), set from script as the row scrolls.
+   ------------------------------------------------------------------ */
+.outreach-slide {
+  --p: 1;
+  --slide-h: clamp(17rem, 58vw, 23rem);
+  height: var(--slide-h);
+  width: min(calc(var(--slide-h) * var(--ratio, 1.33)), 86vw);
+  transform: scale(calc(1 - var(--p) * 0.2));
+  opacity: calc(1 - var(--p) * 0.4);
+  transition:
+    transform 260ms var(--ease-out-expo),
+    opacity 260ms var(--ease-out-expo);
+}
+@media (min-width: 768px) {
+  .outreach-slide {
+    --slide-h: clamp(22rem, 44vw, 34rem);
+    width: min(calc(var(--slide-h) * var(--ratio, 1.33)), 62vw);
+  }
+}
+.outreach-slide .outreach-cta {
+  opacity: calc(1 - var(--p) * 3);
+  translate: 0 calc(var(--p) * 8px);
+  transition:
+    opacity 260ms var(--ease-out-expo),
+    translate 260ms var(--ease-out-expo);
+}
+
+/* Event panel: slides in from the right; a bottom sheet on phones. */
+dialog.outreach-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  box-shadow: 0 -20px 60px rgb(16 27 39 / 0.28);
+  transform: translateY(100%);
+  transition:
+    transform 520ms var(--ease-out-expo),
+    overlay 520ms allow-discrete,
+    display 520ms allow-discrete;
+}
+dialog.outreach-panel[open] {
+  transform: none;
+}
+@starting-style {
+  dialog.outreach-panel[open] {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 768px) {
+  dialog.outreach-panel {
+    inset: 0 0 0 auto;
+    width: min(36rem, 92vw);
+    height: 100dvh;
+    max-height: none;
+    border-radius: 1.5rem 0 0 1.5rem;
+    box-shadow: -24px 0 70px rgb(16 27 39 / 0.25);
+    transform: translateX(100%);
+  }
+  @starting-style {
+    dialog.outreach-panel[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+dialog.outreach-panel::backdrop {
+  background: rgb(16 27 39 / 0);
+  transition:
+    background-color 520ms var(--ease-out-expo),
+    overlay 520ms allow-discrete,
+    display 520ms allow-discrete;
+}
+dialog.outreach-panel[open]::backdrop {
+  background: rgb(16 27 39 / 0.35);
+}
+@starting-style {
+  dialog.outreach-panel[open]::backdrop {
+    background: rgb(16 27 39 / 0);
+  }
+}
+dialog.outreach-panel :focus-visible {
+  outline-color: var(--color-interactive);
+}
+
+/* ------------------------------------------------------------------
+   Hero: navy field that hands over to the page surface under the photo.
+   ------------------------------------------------------------------ */
+.hero-field {
+  background: var(--color-brand);
+}
+@media (min-width: 1024px) {
+  .hero-field {
+    background: linear-gradient(to bottom, var(--color-brand) 0 82%, var(--color-surface) 82%);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+.hero-rise {
+  animation: hero-rise 900ms var(--ease-out-expo) both;
+}
+
+/* A quiet external link: underlined text with a small arrow. */
+@layer components {
+  .link-quiet {
+    font-weight: 600;
+    color: var(--color-interactive);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-interactive) 35%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 200ms;
+  }
+  .link-quiet::after {
+    content: "";
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.3em;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h9v9M16 4 5 15'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h9v9M16 4 5 15'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Camera charm: a press takes a picture (shutter blades over the lens,
+   a white flash, a small recoil). Lens centre measured on the artwork.
+   ------------------------------------------------------------------ */
+@layer components {
+  .camera-charm {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: var(--charm-w, 92px);
+    rotate: var(--charm-rot, 0deg);
+    cursor: pointer;
+    border-radius: 1.25rem;
+    filter: drop-shadow(0 6px 10px rgb(16 27 39 / 0.16));
+    transition:
+      transform 400ms var(--ease-spring),
+      filter 300ms var(--ease-out-expo);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .camera-charm img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .camera-charm:hover {
+    transform: translateY(-4px) rotate(-3deg);
+    filter: drop-shadow(0 12px 16px rgb(16 27 39 / 0.2));
+  }
+  .camera-charm:focus-visible {
+    outline-offset: 4px;
+  }
+  .camera-shutter {
+    position: absolute;
+    /* the lens: centre ~ (58%, 46%), diameter ~ 34% of the width */
+    left: 41%;
+    top: 25%;
+    width: 34%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .camera-shutter span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--color-ink);
+    transform: scaleY(0);
+  }
+  .camera-shutter span:first-child {
+    top: 0;
+    transform-origin: top;
+  }
+  .camera-shutter span:last-child {
+    bottom: 0;
+    transform-origin: bottom;
+  }
+  .camera-flash {
+    position: absolute;
+    inset: -35%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.95) 0 30%, rgb(255 255 255 / 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .camera-charm[data-snapping] {
+    animation: camera-recoil 420ms var(--ease-out-expo);
+  }
+  .camera-charm[data-snapping] .camera-shutter span {
+    animation: camera-blade 360ms ease-in-out;
+  }
+  .camera-charm[data-snapping] .camera-flash {
+    animation: camera-flash 600ms ease-out;
+  }
+}
+@keyframes camera-blade {
+  0% { transform: scaleY(0); }
+  45% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+@keyframes camera-flash {
+  0% { opacity: 0; transform: scale(0.6); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@keyframes camera-recoil {
+  0% { transform: none; }
+  30% { transform: scale(0.9) rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes camera-flash-still {
+  0%, 40% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    .camera-charm[data-snapping],
+    .camera-charm[data-snapping] .camera-shutter span {
+      animation: none !important;
+    }
+    /* a still flash: shown, then faded without movement */
+    .camera-charm[data-snapping] .camera-flash {
+      animation: camera-flash-still 600ms linear !important;
+      animation-duration: 600ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Touch screens: no hover motion on charms, so a tap while scrolling
+   doesn't set a sticker spinning. (The camera stays tappable.)
+   ------------------------------------------------------------------ */
+@media (hover: none) {
+  .charm:hover {
+    transform: none;
+    rotate: var(--charm-rot, 0deg);
+    animation: none;
+    filter: drop-shadow(0 6px 10px rgb(16 27 39 / 0.16));
+  }
+  .camera-charm:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Print / Save as PDF: a clean document for sponsors. Interface chrome,
+   decorations and controls drop out; galleries lay out as a grid.
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html {
+    font-size: 12px;
+  }
+  body {
+    background: white;
+  }
+  header.fixed,
+  a[aria-label="Back to top"],
+  .charm,
+  .camera-charm,
+  dialog,
+  [role="group"][aria-label="Show subteam"],
+  [aria-label="Previous photo"],
+  [aria-label="Next photo"],
+  .outreach-cta,
+  #outreach div:has(> div > [aria-label="Previous photo"]) {
+    display: none !important;
+  }
+  section {
+    break-inside: auto;
+    padding-block: 2rem !important;
+  }
+  .hero-field {
+    background: var(--color-brand) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #outreach [aria-roledescription="carousel"] > div[tabindex] {
+    flex-wrap: wrap;
+    overflow: visible !important;
+    padding-inline: 0 !important;
+  }
+  .outreach-slide {
+    transform: none !important;
+    opacity: 1 !important;
+    --slide-h: 12rem !important;
+    break-inside: avoid;
+  }
+  .outreach-slide .font-display {
+    font-size: 1rem !important;
+  }
+  article,
+  figure,
+  li {
+    break-inside: avoid;
+  }
+  details.ledger::details-content {
+    block-size: auto !important;
+  }
+  .hero-rise,
+  .card-in {
+    animation: none !important;
+  }
+}

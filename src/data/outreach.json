@@ -1,0 +1,138 @@
+{
+  "lead": "Where we took the robot during the DECODE season, and who we met along the way.",
+  "events": [
+    {
+      "id": "2025-09-18-hsasw",
+      "name": "Mentoring SouthBEST at Horizon Science Academy Southwest",
+      "shortName": "Horizon Science Academy Southwest",
+      "date": "2025-09-18",
+      "location": "Horizon Science Academy Southwest campus",
+      "audience": "SouthBEST, FTC Team 32621, a rookie team",
+      "description": [
+        "A rookie season comes with a lot of questions, and SouthBEST, FTC Team 32621, was right at the start of theirs when we visited them at Horizon Science Academy Southwest. They met us with handmade welcome signs and balloons.",
+        "We brought our robot and walked them through what it does and how it was put together. Then we handed the conversation over to them: questions about outreach, about how our team runs, and whatever else a new team wants to ask people who have already been through a few seasons."
+      ],
+      "photos": [
+        {
+          "src": "/assets/outreach/featured/2025-09-18-hsasw-02_everyone-participating.JPG",
+          "alt": "The RoboTitans and SouthBEST together, holding welcome signs and balloons",
+          "featured": true,
+          "width": 4032,
+          "height": 3024
+        },
+        {
+          "src": "/assets/outreach/events/2025-09-18-hsasw-01_team-only.JPG",
+          "alt": "The RoboTitans lined up under the Horizon Science Academy sign",
+          "featured": false,
+          "width": 4032,
+          "height": 3024
+        }
+      ]
+    },
+    {
+      "id": "2025-09-23-guest-speaker",
+      "name": "Guest speaker: Ayo Bolaji from Grubhub",
+      "shortName": "Guest speaker from Grubhub",
+      "date": "2025-09-23",
+      "location": "The robotics classroom at CMSA",
+      "audience": "Our own team",
+      "description": [
+        "Not every outreach day means packing up the robot. In September, Ayo Bolaji from Grubhub came to our robotics classroom at CMSA to talk with the team about getting from high school to a career as a professional engineer.",
+        "He laid out what that path actually looks like, step by step, and gave us advice on college applications."
+      ],
+      "photos": [
+        {
+          "src": "/assets/outreach/featured/2025-09-23-guest-speaker-grubhub-01_primary.jpg",
+          "alt": "A guest speaker presenting to the team in the robotics classroom",
+          "featured": true,
+          "width": 4032,
+          "height": 2268
+        },
+        {
+          "src": "/assets/outreach/events/2025-09-23-guest-speaker-grubhub-02_secondary.JPG",
+          "alt": "The team listening at their workstations during the talk",
+          "featured": false,
+          "width": 4032,
+          "height": 3024
+        }
+      ]
+    },
+    {
+      "id": "2025-12-13-stem-expo",
+      "name": "CMSA STEM Expo",
+      "shortName": "STEM Expo",
+      "date": "2025-12-13",
+      "location": "CMSA Exposition",
+      "audience": "Our school community",
+      "description": [
+        "The CMSA STEM Expo was built to show students how many directions STEM can take you, and the RoboTitans were invited to stand for robotics.",
+        "We set the robot up beside our team display board and spent the event explaining what robotics involves, what our team does over a season, and why it might be worth joining us."
+      ],
+      "photos": [
+        {
+          "src": "/assets/outreach/featured/2025-12-13-stem-expo_team-only.JPG",
+          "alt": "Team members beside the RoboTitans display board and robot at the STEM Expo",
+          "featured": true,
+          "width": 4032,
+          "height": 3024
+        }
+      ]
+    },
+    {
+      "id": "2026-01-26-robonight",
+      "name": "RoboNight",
+      "shortName": "RoboNight",
+      "date": "2026-01-26",
+      "location": "CMSA auditorium",
+      "audience": "Our school, CMSA",
+      "description": [
+        "RoboNight brought robotics to the CMSA auditorium for our own school. We presented the team, showed our robot, and explained what robotics is, what we do across a season, and why someone might want to join next year.",
+        "Students also got to see the robots up close, crowding around them on the auditorium floor."
+      ],
+      "photos": [
+        {
+          "src": "/assets/outreach/featured/2026-01-26-robonight-01_team-photo-presentation.jpg",
+          "alt": "The RoboTitans standing together at the front of the auditorium",
+          "featured": true,
+          "width": 5712,
+          "height": 4284
+        },
+        {
+          "src": "/assets/outreach/events/2026-01-26-robonight-02_with-participants.jpg",
+          "alt": "Students gathered around robots on the floor at RoboNight",
+          "featured": false,
+          "width": 1170,
+          "height": 1450
+        }
+      ]
+    },
+    {
+      "id": "2026-02-20-newfield",
+      "name": "Newfield Elementary",
+      "shortName": "Newfield Elementary",
+      "date": "2026-02-20",
+      "location": "Newfield Elementary campus",
+      "audience": "Elementary school computer-class students",
+      "description": [
+        "At Newfield Elementary, our audience was a lot younger: students from the school's computer classes.",
+        "We brought the same robot and the same message as RoboNight (what robotics is, what our team does, why it's worth trying) and reworked how we explained it so it made sense to elementary schoolers."
+      ],
+      "photos": [
+        {
+          "src": "/assets/outreach/featured/2026-02-20-newfield-02_team-photo.JPG",
+          "alt": "The RoboTitans with their robot outside Newfield Elementary",
+          "featured": true,
+          "width": 5712,
+          "height": 4284
+        },
+        {
+          "src": "/assets/outreach/events/2026-02-20-newfield-01_wide-fov-with-participants-and-team.JPG",
+          "alt": "Elementary students seated on the floor watching the team's presentation",
+          "featured": false,
+          "width": 5712,
+          "height": 4284
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Refreshes the team's awards and event results from FTCScout every Monday
+# (after weekend events) and opens a pull request for a person to review.
+# Nothing changes on the live site until that pull request is merged.
+# Needs: repository Settings → Actions → "Allow GitHub Actions to create and
+# approve pull requests" switched on.
+name: Refresh achievements
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 14:00 UTC (morning in Chicago)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run refresh:achievements
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/refresh-achievements
+          commit-message: "chore: refresh achievements from FTCScout"
+          title: "Refresh achievements from FTCScout"
+          body: |
+            Automatic weekly refresh of `src/data/achievements.json` from FTCScout.
+            Check the new awards and results before merging.
+          delete-branch: true

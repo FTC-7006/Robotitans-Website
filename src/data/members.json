@@ -1,0 +1,174 @@
+{
+  "members": [
+    {
+      "id": "mubarak-s",
+      "firstName": "Mubarak",
+      "role": "co-captain",
+      "subteam": "building",
+      "photo": "/assets/team/members/mubarak-s",
+      "prompt": null,
+      "answer": null,
+      "approved": true
+    },
+    {
+      "id": "hameed-m",
+      "firstName": "Hameed",
+      "role": "co-captain",
+      "subteam": "building",
+      "photo": "/assets/team/members/hameed-m",
+      "prompt": null,
+      "answer": "/assets/team/members/mubarak-s",
+      "approved": true
+    },
+    {
+      "id": "abdy-y",
+      "firstName": "Abdy",
+      "role": "student",
+      "subteam": "programming",
+      "photo": "/assets/team/members/abdy-y",
+      "prompt": null,
+      "answer": "/assets/team/members/",
+      "approved": true
+    },
+    {
+      "id": "AK-s",
+      "firstName": "AK",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/AK-s",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "anis-h",
+      "firstName": "Anis",
+      "role": "student",
+      "subteam": "programming",
+      "photo": "/assets/team/members/anis-h",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "ashley-s",
+      "firstName": "Ashley",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/ashley-s",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "chidiogo-n",
+      "firstName": "Chidiogo",
+      "role": "student",
+      "subteam": "programming",
+      "photo": "/assets/team/members/chidiogo-n",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "mohammed-a",
+      "firstName": "Mohammed",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/mohammed-a",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "imad-a",
+      "firstName": "Imad",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/imad-a",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "isra-a",
+      "firstName": "Isra",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/isra-a",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "kidus-g",
+      "firstName": "Kidus",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/kidus-g",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "mohamed-o",
+      "firstName": "Mohamed",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/mohamed-o",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "selene-m",
+      "firstName": "Selene",
+      "role": "student",
+      "subteam": "management",
+      "photo": "/assets/team/members/selene-m",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "sultan-k",
+      "firstName": "Sultan",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/sultan-k",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": "sakina-i",
+      "firstName": "Sakina",
+      "role": "student",
+      "subteam": "building",
+      "photo": "/assets/team/members/sakina-i",
+      "prompt": null,
+      "answer": "/assets/team/members",
+      "approved": true
+    },
+    {
+      "id": null,
+      "firstName": "Coach Eldes",
+      "role": "coach",
+      "subteam": null,
+      "photo": "/assets/team/members/coaches-placeholer-eldes",
+      "prompt": null,
+      "answer": null,
+      "approved": true
+    },
+    {
+      "id": null,
+      "firstName": "Coach Albina",
+      "role": "assistant-coach",
+      "subteam": null,
+      "photo": "/assets/team/members/coaches-placeholer-albina",
+      "prompt": null,
+      "answer": null,
+      "approved": true
+    }
+  ]
+}

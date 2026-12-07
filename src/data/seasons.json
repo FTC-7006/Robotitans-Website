@@ -1,0 +1,99 @@
+{
+  "showcase": {
+    "name": "Bagel",
+    "season": 2025,
+    "photo": {
+      "src": "/assets/robots/bagel/bagel-competition-01.JPG",
+      "alt": "Bagel, the RoboTitans' competition robot",
+      "width": 4284,
+      "height": 5712,
+      "placeholderLabel": "Completed robot",
+      "caption": "Bagel, competition-ready"
+    },
+    "iterations": [
+      {
+        "src": "/assets/robots/bagel/photos/bagel-iteration-01.jpg",
+        "alt": "Bagel, first iteration",
+        "width": 3000,
+        "height": 4000,
+        "placeholderLabel": "Robot photo",
+        "caption": "Iteration 1"
+      },
+      {
+        "src": "/assets/robots/bagel/photos/bagel-iteration-02.jpg",
+        "alt": "Bagel, second iteration",
+        "width": 3000,
+        "height": 4000,
+        "placeholderLabel": "Robot photo",
+        "caption": "Iteration 2"
+      },
+      {
+        "src": "/assets/robots/bagel/photos/bagel-iteration-Final.JPG",
+        "alt": "Bagel, final iteration",
+        "width": 4284,
+        "height": 5712,
+        "placeholderLabel": "Robot photo",
+        "caption": "Final Final Iteration"
+      }
+    ],
+    "overview": null,
+    "cad": null,
+    "programming": null,
+    "resources": [
+      {
+        "id": "dwg-01",
+        "label": "Full robot assembly",
+        "kind": "onshape",
+        "href": null,
+        "format": "Onshape"
+      },
+      {
+        "id": "dwg-02",
+        "label": "Drivetrain subassembly",
+        "kind": "onshape",
+        "href": null,
+        "format": "Onshape"
+      },
+      {
+        "id": "dwg-03",
+        "label": "Exported model",
+        "kind": "step",
+        "href": null,
+        "format": "STEP"
+      }
+    ]
+  },
+  "archiveEnabled": true,
+  "archive": [
+    {
+      "season": 2025,
+      "label": "2025–26",
+      "game": "DECODE",
+      "robotName": "Bagel",
+      "photo": {
+        "src": "/assets/robots/bagel/bagel-competition-01.JPG",
+        "alt": "Bagel on the field",
+        "width": 4284,
+        "height": 5712,
+        "placeholderLabel": "Robot photo · 16:10"
+      },
+      "endgameField": "dcBasePoints",
+      "resources": []
+    },
+    {
+      "season": 2024,
+      "label": "2024–25",
+      "game": "INTO THE DEEP",
+      "robotName": "Beckle",
+      "photo": {
+        "src": "/assets/robots/beckle/beckle-competition-01.jpeg",
+        "alt": "Beckle, the RoboTitans' 2024–25 INTO THE DEEP robot",
+        "width": 568,
+        "height": 680,
+        "placeholderLabel": "Robot photo"
+      },
+      "endgameField": "dcParkPoints",
+      "resources": []
+    }
+  ]
+}
