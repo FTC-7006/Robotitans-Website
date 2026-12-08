@@ -11,7 +11,7 @@ import type { Photo } from "@/content/types";
  * Matching is forgiving in two ways, and always returns the file's real name:
  *  - letter case ("bagel-competition-01.jpg" finds "bagel-competition-01.JPG").
  *    Windows ignores case but Linux hosting does not, so the real name matters.
- *  - a missing extension ("/assets/team/members/anis-h" finds "anis-h.jpg").
+ *  - a missing extension ("/assets/team/members/first-l" finds "first-l.jpg").
  *
  * Server-only: imported by content loaders, which only server components use.
  */

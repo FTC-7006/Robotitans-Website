@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { Charm } from "@/components/ui/Charm";
+import { HeroCharms } from "@/components/site/HeroCharms";
 import { Icon } from "@/components/ui/Icon";
 import { SitePhoto } from "@/components/ui/SitePhoto";
 
@@ -42,8 +42,7 @@ export function Hero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-photo-dark shadow-[0_40px_70px_-34px_rgb(16_27_39/0.75)] lg:rounded-r-none">
             <SitePhoto photo={photo} sizes="(min-width: 1024px) 62vw, 100vw" preload objectPosition={focalPoint} imgClassName="hero-settle" />
           </div>
-          <Charm name="robot" width={96} rotate={-12} motion="wobble" className="-top-[5.25rem] right-[10%] w-[72px] md:-top-[7rem] md:w-[96px]" />
-          <Charm name="star" width={44} rotate={14} motion="spin" className="-top-[4.5rem] right-[3%] hidden md:block" />
+          <HeroCharms />
         </div>
       </div>
 

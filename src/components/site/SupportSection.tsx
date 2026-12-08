@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { partners } from "@/content/partners";
-import { Charm } from "@/components/ui/Charm";
+import { RocketCharm } from "@/components/ui/RocketCharm";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
 
@@ -103,7 +103,7 @@ export function SupportSection() {
                 </a>
               ) : null}
             </div>
-            <Charm name="rocket" width={96} rotate={24} motion="lift" className="-top-16 right-[8%] hidden lg:block" />
+            <RocketCharm width={88} rotate={-6} className="-top-28 right-[1%] hidden lg:block" />
           </div>
         </div>
       </div>

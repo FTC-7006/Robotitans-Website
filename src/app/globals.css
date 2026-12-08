@@ -552,11 +552,18 @@ dialog.outreach-panel :focus-visible {
    a white flash, a small recoil). Lens centre measured on the artwork.
    ------------------------------------------------------------------ */
 @layer components {
-  .camera-charm {
+  /* The rig places the camera and its "Click me!" sticker as one unit. */
+  .camera-rig {
     position: absolute;
     z-index: 2;
     display: block;
     width: var(--charm-w, 92px);
+  }
+  .camera-charm {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
     rotate: var(--charm-rot, 0deg);
     cursor: pointer;
     border-radius: 1.25rem;
@@ -634,11 +641,155 @@ dialog.outreach-panel :focus-visible {
   25% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.15); }
 }
+/* On the individual scale/rotate-free axis (scale), so the recoil composes
+   with the hover lift instead of replacing it. */
 @keyframes camera-recoil {
+  30% { scale: 0.9; }
+}
+/* "Click me!" sticker. The artwork's arrow tip sits at (8.5%, 72.7%) of the
+   image; the sticker is sized and placed in units of the camera's width so
+   the tip lands just off the camera's right shoulder at every size. (A
+   percentage margin resolves against width, which keeps it proportional.) */
+@layer components {
+  .click-me {
+    position: absolute;
+    top: 0;
+    left: 86%;
+    width: 235%;
+    margin-top: -84%;
+    rotate: -4deg;
+    pointer-events: none;
+    user-select: none;
+  }
+  .click-me-art {
+    display: block;
+    transform-origin: 8.5% 72.7%;
+    animation: click-me-nudge 3.6s cubic-bezier(0.33, 1, 0.68, 1) 1.2s infinite;
+    animation-play-state: paused;
+    transition: translate 300ms var(--ease-out-expo);
+  }
+  .click-me-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Nudge only while the pair is on screen and no picture has been taken. */
+  .camera-rig[data-inview]:not([data-done]) .click-me-art {
+    animation-play-state: running;
+  }
+  /* Pointing at a camera that is about to be pressed: lean in and hold. */
+  .camera-rig:has(.camera-charm:hover, .camera-charm:focus-visible) .click-me-art {
+    animation-play-state: paused;
+    translate: -5px 3px;
+  }
+  /* The shot: the sticker cheers on the flash, then rests for good. */
+  .camera-rig[data-done] .click-me-art {
+    animation: none;
+  }
+  .camera-rig[data-snapping] .click-me-art,
+  .camera-rig[data-snapping]:has(.camera-charm:hover, .camera-charm:focus-visible) .click-me-art {
+    animation: click-me-cheer 620ms var(--ease-out-expo);
+    animation-play-state: running;
+  }
+}
+/* Two short pushes along the arrow, toward the camera, then a long rest. */
+@keyframes click-me-nudge {
+  0%, 58%, 100% { transform: none; }
+  64% { transform: translate(-6px, 3.5px); }
+  71% { transform: none; }
+  77% { transform: translate(-6px, 3.5px); }
+  86% { transform: none; }
+}
+@keyframes click-me-cheer {
   0% { transform: none; }
-  30% { transform: scale(0.9) rotate(-4deg); }
+  22% { transform: rotate(5deg) scale(1.07); }
+  48% { transform: rotate(-2deg) scale(0.99); }
   100% { transform: none; }
 }
+
+/* ------------------------------------------------------------------
+   Toy charms: charms that play a short sequence when hovered, tapped or
+   pressed (robot and star in the hero, rocket by the partner button).
+   The sequences run from script; the button itself never moves, so the
+   pointer never loses it mid-animation.
+   ------------------------------------------------------------------ */
+@layer components {
+  .charm-toy {
+    /* above neighbouring text columns, so a tap always reaches the toy */
+    z-index: 11;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 1rem;
+    color: inherit;
+  }
+  .charm-toy:focus-visible {
+    outline-offset: 4px;
+  }
+  .toy-part {
+    display: block;
+  }
+  .toy-part img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .star-glint {
+    position: absolute;
+    top: -22%;
+    right: -26%;
+    width: 52%;
+    opacity: 0;
+    pointer-events: none;
+    color: white;
+    filter: drop-shadow(0 0 4px rgb(255 214 140 / 0.9));
+  }
+  .star-glint svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+  }
+
+  .rocket-body {
+    position: relative;
+    display: block;
+  }
+  .rocket-body img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Engine glow, behind the artwork's own flame at the tail. */
+  .rocket-flame {
+    position: absolute;
+    left: -6%;
+    top: 62%;
+    width: 48%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 236 200 / 0.95) 0 16%, rgb(255 168 92 / 0.75) 34%, rgb(255 112 79 / 0.35) 52%, rgb(255 112 79 / 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rocket-pad {
+    position: absolute;
+    left: 8%;
+    top: 70%;
+    width: 30%;
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .rocket-pad span {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-steel) 0 38%, rgb(184 196 205 / 0) 72%);
+    opacity: 0;
+  }
+}
+
 @keyframes camera-flash-still {
   0%, 40% { opacity: 0.9; }
   100% { opacity: 0; }
@@ -648,6 +799,14 @@ dialog.outreach-panel :focus-visible {
     .camera-charm[data-snapping],
     .camera-charm[data-snapping] .camera-shutter span {
       animation: none !important;
+    }
+    /* the sticker stays where it is drawn */
+    .click-me-art {
+      animation: none !important;
+      translate: none !important;
+    }
+    .camera-charm:hover {
+      transform: none !important;
     }
     /* a still flash: shown, then faded without movement */
     .camera-charm[data-snapping] .camera-flash {
@@ -672,6 +831,9 @@ dialog.outreach-panel :focus-visible {
   .camera-charm:hover {
     transform: none;
   }
+  .camera-rig:has(.camera-charm:hover) .click-me-art {
+    translate: none;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -691,6 +853,7 @@ dialog.outreach-panel :focus-visible {
   header.fixed,
   a[aria-label="Back to top"],
   .charm,
+  .camera-rig,
   .camera-charm,
   dialog,
   [role="group"][aria-label="Show subteam"],

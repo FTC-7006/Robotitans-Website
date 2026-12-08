@@ -112,7 +112,7 @@ export function ProfileCard({ profile, priority = false }: { profile: Profile; p
           </div>
         )}
         {!profile.coach && profile.roleLabel ? (
-          <span className="t-label absolute bottom-1.5 left-1.5 rounded-full bg-ink px-2 py-0.5 text-[clamp(0.5rem,3.2cqw,0.625rem)] text-on-brand">
+          <span className="t-label absolute bottom-1.5 left-1.5 rounded-full bg-ink px-2 py-0.5 text-[clamp(0.6875rem,3.4cqw,0.75rem)] text-on-brand">
             {profile.roleLabel}
           </span>
         ) : null}

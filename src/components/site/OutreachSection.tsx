@@ -15,7 +15,7 @@ export function OutreachSection() {
     <section id="outreach" aria-labelledby="outreach-title" className="relative overflow-hidden bg-surface-alt py-24 md:py-32">
 
       <div className="shell relative grid gap-8 md:grid-cols-12 md:items-end">
-        <CameraCharm className="-top-16 right-5 w-16 md:-top-12 md:left-[44%] md:right-auto md:w-[92px]" />
+        <CameraCharm className="-top-14 left-5 w-16 md:-top-12 md:left-[44%] md:w-[92px]" />
         <h2 id="outreach-title" className="t-section md:col-span-7">
           Out in the community
         </h2>

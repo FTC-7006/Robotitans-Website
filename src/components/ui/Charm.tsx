@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /** Sticker charms in public/assets/decorations/charms/ (name → pixel size). */
-const CHARMS = {
+export const CHARMS = {
   robot: [278, 245],
   gear: [267, 231],
   trophy: [250, 257],
